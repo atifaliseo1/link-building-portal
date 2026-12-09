@@ -1,7 +1,21 @@
 # Deploy — Free Hosting (Netlify / Vercel)
 
-This is a static site: `index.html` + `style.css` + `app.js`.
+This is a static site: `index.html` + `style.css` + `app.js` (+ `config.js`).
 There is no build step and no server to run.
+
+## v2 — deploy order matters
+
+1. Set up Supabase first — see [SUPABASE_SETUP.md](SUPABASE_SETUP.md)
+   (project already created: `ecwphvtvcwwiwwmuokmm`; run
+   `supabase.sql`, fill in the anon key in `config.js` — the Project
+   URL is already wired — create the first admin). Until then the
+   live site shows only the login screen with "Supabase not
+   connected" — by design.
+2. Push to GitHub `main`. Netlify auto-deploys the live site
+   (already linked: https://github.com/atifaliseo1/link-building-portal
+   → https://incandescent-cocada-78b498.netlify.app/).
+3. Sign in as admin and verify the privacy checks in
+   SUPABASE_SETUP.md step 7 before inviting any vendor or client.
 
 ## Option A — Netlify Drop (easiest, no account setup in terminal)
 
@@ -51,22 +65,16 @@ add the DNS records Vercel shows at your registrar. HTTPS is automatic.
 Your old free URL keeps working until you change it, and the portal
 itself does not change — only the address does.
 
-## Cross-device data (optional — Supabase, free tier)
+## Cross-device data (v2 — Supabase, free tier, required)
 
-By default data lives in each browser only. To share it across devices:
-
-1. Create a free project at https://supabase.com (free tier is enough).
-2. In Supabase, create tables matching the portal collections
-   (`clients`, `vendors`, `websites`, `orders`, `campaigns`,
-   `followups`, `comms`, `team`, `transactions`, `invoices`) — or use
-   the `Sync.push()` / `Sync.pull()` adapter in `app.js` as the
-   starting point for your table schema.
-3. In the portal, go to **Settings > Cloud sync**, paste the Supabase
-   **URL** and **anon key**, save, and use **Test connection**.
-4. No keys are shipped in this code — the fields start blank.
-
-Without Supabase, use **Settings > Backup & restore** to move data
-between devices as a JSON file.
+In v2 Supabase is not optional: it is the login system and the shared
+database, with Row Level Security enforcing roles. Follow
+[SUPABASE_SETUP.md](SUPABASE_SETUP.md) exactly — project already
+created, run `supabase.sql`, fill in the anon key in `config.js`
+(URL already wired), create the admin. Sign-in is disabled until
+the anon key is filled in. Use **Settings > Backup & restore**
+only to move a local JSON backup between devices, never as the
+shared database.
 
 ## After deploying
 
