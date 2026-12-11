@@ -40,6 +40,16 @@ Finance & Payments, Reports & Analytics, Bulk Import & Export,
 Notifications, Client Portal, Settings — plus a dedicated Vendor
 Reporting view (My Orders) for vendor accounts.
 
+Website records also carry per-service prices — Guest Post, Listicle
+and Link Insertion purchase + selling prices — plus Permanence
+(Lifetime / Permanent / 1 Year / 6 Months / 3 Months / Other) and
+Turnaround (days). The original single Purchase / Selling price fields
+are kept for backward compatibility. Bulk Import accepts the new
+columns (`guest_post_purchase`, `guest_post_selling`,
+`listicle_purchase`, `listicle_selling`, `link_insertion_purchase`,
+`link_insertion_selling`, `permanence`, `turnaround_days`) and
+human-readable headers such as "Guest Post Selling Price".
+
 ## Quick start locally
 
 ```bash
